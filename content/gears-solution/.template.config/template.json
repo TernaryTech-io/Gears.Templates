@@ -3,7 +3,7 @@
   "author": "Ternary Technology",
   "classifications": [ "Gears", "Solution" ],
   "identity": "Gears.Solution",
-  "name": "Gears solution: model library and API host",
+  "name": "Gears solution: model library, API host and Worker",
   "shortName": "gears-solution",
   "sourceName": "GearsApp",
   "preferNameDirectory": false,
@@ -11,22 +11,30 @@
   "symbols": {
     "provider": {
       "type": "parameter",
-      "datatype": "text",
-      "description": "The Gears.Data provider: Sqlite, MsSql, PgSql, MySql, MongoDb or LiteDb.",
+      "datatype": "choice",
+      "description": "The project database's provider.",
       "defaultValue": "PgSql",
+      "choices": [
+        { "choice": "Sqlite", "description": "SQLite." },
+        { "choice": "MsSql", "description": "Microsoft SQL Server." },
+        { "choice": "PgSql", "description": "PostgreSQL." },
+        { "choice": "MySql", "description": "MySQL." },
+        { "choice": "MongoDb", "description": "MongoDB." },
+        { "choice": "LiteDb", "description": "LiteDB." }
+      ],
       "replaces": "GearsProvider"
     },
     "gearsDataVersion": {
       "type": "parameter",
       "datatype": "text",
-      "description": "The version of the Gears.Data packages.",
-      "defaultValue": "1.0.0",
+      "description": "The version of Gears.Core, the engine the Worker runs.",
+      "defaultValue": "0.2.1",
       "replaces": "GEARS_DATA_VERSION"
     },
     "packageFeed": {
       "type": "parameter",
       "datatype": "text",
-      "description": "A NuGet feed with the Gears.Data packages (a folder or URL).",
+      "description": "A NuGet feed with the Gears packages (a folder or URL).",
       "defaultValue": "https://api.nuget.org/v3/index.json",
       "replaces": "GEARS_PACKAGE_FEED"
     }

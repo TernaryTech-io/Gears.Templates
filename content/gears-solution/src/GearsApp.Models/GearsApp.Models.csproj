@@ -7,7 +7,7 @@
   -->
 
   <ItemGroup>
-    <PackageReference Include="Gears.Data.Core" />
+    <PackageReference Include="Gears.Framework" />
     <PackageReference Include="Gears.Data.GearsProvider" />
   </ItemGroup>
 

@@ -5,7 +5,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Gears.Data.Core" />
+    <PackageReference Include="Gears.Framework" />
     <!-- Scaffolds migrations at run time (`gears-db add-migration`). -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" />
   </ItemGroup>

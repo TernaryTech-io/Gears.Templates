@@ -13,7 +13,7 @@
       "type": "parameter",
       "datatype": "text",
       "description": "The version of Gears.Core, which the server's Worker runs.",
-      "defaultValue": "1.0.0",
+      "defaultValue": "0.2.1",
       "replaces": "GEARS_DATA_VERSION"
     },
     "packageFeed": {
