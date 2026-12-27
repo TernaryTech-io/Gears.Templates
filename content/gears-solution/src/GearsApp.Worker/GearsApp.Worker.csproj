@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <!--
+    The worker host: it runs the pipelines in .gears/pipelines with the node types of the node
+    projects in nodes/ (Directory.Build.targets references them). Gears owns this file and the
+    Worker's other files but Program.cs; write node types in a node project (gears nodes new).
+  -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\GearsApp.Models\GearsApp.Models.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Gears.Core" />
+    <!-- The connectors shipped with Gears (S3, SMB, SFTP, WebDAV). -->
+    <PackageReference Include="Gears.Connectors.S3" />
+    <PackageReference Include="Gears.Connectors.Smb" />
+    <PackageReference Include="Gears.Connectors.Sftp" />
+    <PackageReference Include="Gears.Connectors.WebDav" />
+    <PackageReference Include="Gears.Connectors.OpenSearch" />
+    <PackageReference Include="Gears.Connectors.Elasticsearch" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The pipelines the host runs are the ones it was built with. -->
+    <None Include="..\..\.gears\pipelines\*.json" Link="pipelines\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

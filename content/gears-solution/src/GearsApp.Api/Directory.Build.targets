@@ -1,0 +1,46 @@
+<Project>
+
+  <!--
+    Gears owns this file: it's written again when the project's files are refreshed (a build, a
+    model save, starting the app). It gives the app its files' storages (GearsStorage.cs): the
+    Gears engine with its storage kinds, the connectors shipped with Gears (S3, SMB, SFTP, WebDAV), the node
+    projects in nodes/ that are connectors, and the storage file the app reads.
+  -->
+  <PropertyGroup>
+    <GearsApiLayout>1</GearsApiLayout>
+    <GearsDefinitions>$(MSBuildThisFileDirectory)..\..\.gears\</GearsDefinitions>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Gears.Core" />
+    <PackageReference Include="Gears.Connectors.S3" />
+    <PackageReference Include="Gears.Connectors.Smb" />
+    <PackageReference Include="Gears.Connectors.Sftp" />
+    <PackageReference Include="Gears.Connectors.WebDav" />
+    <!--
+      The engine compiles with Roslyn 5.13 (Gears.Code.Core), while Entity Framework's Design
+      package asks for 5.0's Workspaces: this lifts them to one version, as Gears.Data does.
+    -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" VersionOverride="5.13.0" />
+    <None Include="$(GearsDefinitions)storage.json" Condition="Exists('$(GearsDefinitions)storage.json')" Link="gears\storage.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Label="Connectors">
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GearsConnector</_Parameter1>
+      <_Parameter2>Gears.Connectors.S3</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GearsConnector</_Parameter1>
+      <_Parameter2>Gears.Connectors.Smb</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GearsConnector</_Parameter1>
+      <_Parameter2>Gears.Connectors.Sftp</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>GearsConnector</_Parameter1>
+      <_Parameter2>Gears.Connectors.WebDav</_Parameter2>
+    </AssemblyAttribute>
+    <!-- GEARS_CONNECTOR_REFERENCES -->
+  </ItemGroup>
+
+</Project>

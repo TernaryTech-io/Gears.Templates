@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Gears.Data.Core" Version="GEARS_DATA_VERSION" />
+    <PackageVersion Include="Gears.Data.GearsProvider" Version="GEARS_DATA_VERSION" />
+    <!-- The Worker (when the project has one): the pipeline engine, at the Gears.Data version. -->
+    <PackageVersion Include="Gears.Core" Version="GEARS_DATA_VERSION" />
+    <PackageVersion Include="Gears.Connectors.S3" Version="GEARS_DATA_VERSION" />
+    <PackageVersion Include="Gears.Connectors.Smb" Version="GEARS_DATA_VERSION" />
+    <PackageVersion Include="Gears.Connectors.Sftp" Version="GEARS_DATA_VERSION" />
+    <PackageVersion Include="Gears.Connectors.WebDav" Version="GEARS_DATA_VERSION" />
+    <PackageVersion Include="Gears.Connectors.OpenSearch" Version="GEARS_DATA_VERSION" />
+    <PackageVersion Include="Gears.Connectors.Elasticsearch" Version="GEARS_DATA_VERSION" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
+  </ItemGroup>
+</Project>
