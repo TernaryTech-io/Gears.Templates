@@ -2,5 +2,6 @@
   <Folder Name="/src/">
     <Project Path="src/GearsApp.Models/GearsApp.Models.csproj" />
     <Project Path="src/GearsApp.Api/GearsApp.Api.csproj" />
+    <Project Path="src/GearsApp.Worker/GearsApp.Worker.csproj" />
   </Folder>
 </Solution>

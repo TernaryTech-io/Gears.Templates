@@ -3,16 +3,22 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Gears.Data.Core" Version="GEARS_DATA_VERSION" />
-    <PackageVersion Include="Gears.Data.GearsProvider" Version="GEARS_DATA_VERSION" />
-    <!-- The Worker (when the project has one): the pipeline engine, at the Gears.Data version. -->
+    <!-- Each Gears package has its own version. -->
+    <PackageVersion Include="Gears.Framework" Version="0.3.1" />
+    <PackageVersion Include="Gears.Data.Sqlite" Version="0.2.1" />
+    <PackageVersion Include="Gears.Data.MsSql" Version="0.2.1" />
+    <PackageVersion Include="Gears.Data.PgSql" Version="0.2.1" />
+    <PackageVersion Include="Gears.Data.MySql" Version="0.2.1" />
+    <PackageVersion Include="Gears.Data.MongoDb" Version="0.2.1" />
+    <PackageVersion Include="Gears.Data.LiteDb" Version="0.2.1" />
+    <!-- The pipeline engine, and the connectors shipped with Gears. -->
     <PackageVersion Include="Gears.Core" Version="GEARS_DATA_VERSION" />
-    <PackageVersion Include="Gears.Connectors.S3" Version="GEARS_DATA_VERSION" />
-    <PackageVersion Include="Gears.Connectors.Smb" Version="GEARS_DATA_VERSION" />
-    <PackageVersion Include="Gears.Connectors.Sftp" Version="GEARS_DATA_VERSION" />
-    <PackageVersion Include="Gears.Connectors.WebDav" Version="GEARS_DATA_VERSION" />
-    <PackageVersion Include="Gears.Connectors.OpenSearch" Version="GEARS_DATA_VERSION" />
-    <PackageVersion Include="Gears.Connectors.Elasticsearch" Version="GEARS_DATA_VERSION" />
+    <PackageVersion Include="Gears.Connectors.S3" Version="0.1.1" />
+    <PackageVersion Include="Gears.Connectors.Smb" Version="0.1.1" />
+    <PackageVersion Include="Gears.Connectors.Sftp" Version="0.1.1" />
+    <PackageVersion Include="Gears.Connectors.WebDav" Version="0.1.1" />
+    <PackageVersion Include="Gears.Connectors.OpenSearch" Version="0.1.1" />
+    <PackageVersion Include="Gears.Connectors.Elasticsearch" Version="0.1.1" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
   </ItemGroup>

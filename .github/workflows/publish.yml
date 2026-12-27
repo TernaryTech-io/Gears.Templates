@@ -1,0 +1,29 @@
+# Publishes releases to nuget.org. Gitea's build of main tags each release (v0.1.1); when the tag is
+# mirrored here, this publishes the same commit with the same version.
+name: Publish to nuget.org
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:      # to run a release again, choose its tag under "Use workflow from"
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    if: github.server_url == 'https://github.com'
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_NOLOGO: true
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Build, pack and publish
+        run: bash eng/publish.sh nuget Gears.Templates.csproj
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}

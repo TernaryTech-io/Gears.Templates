@@ -2,3 +2,6 @@ bin/
 obj/
 .vs/
 *.user
+
+# Packages built by eng/publish.sh
+/artifacts/

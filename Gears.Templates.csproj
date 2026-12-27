@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A package of dotnet new templates: the folders in content/, as they are. Nothing in them is compiled here. -->
+  <PropertyGroup>
+    <PackageType>Template</PackageType>
+    <Title>Gears templates</Title>
+    <Description>dotnet new templates for Gears: gears-solution (a model library, API host and Worker) and gears-connector (a connector or node types).</Description>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <!-- Otherwise pack leaves out .gitignore and .gitattributes, which the templates have. -->
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <!-- NU5128: no assembly for the target framework. NU5110, NU5111: a template's scripts aren't the package's. -->
+    <NoWarn>$(NoWarn);NU5128;NU5110;NU5111</NoWarn>
+    <!-- eng/publish.sh packs a copy, with the released package versions filled in. -->
+    <TemplatesFolder Condition="'$(TemplatesFolder)' == ''">$(MSBuildProjectDirectory)/content</TemplatesFolder>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(TemplatesFolder)/**/*" Exclude="$(TemplatesFolder)/**/bin/**;$(TemplatesFolder)/**/obj/**"
+          Pack="true" PackagePath="content/%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="README.md;LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>

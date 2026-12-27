@@ -1,0 +1,24 @@
+# Publishes every push to the organization's Gitea package feed. See eng/publish.sh for the versions.
+name: Publish to Gitea
+
+on:
+  push:
+    branches: ['**']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build, pack and publish
+        run: bash eng/publish.sh gitea Gears.Templates.csproj
+        env:
+          PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN }}
