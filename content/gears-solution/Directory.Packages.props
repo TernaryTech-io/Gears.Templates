@@ -1,24 +1,25 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <GearsFrameworkVersion>0.3.4</GearsFrameworkVersion>
   </PropertyGroup>
   <ItemGroup>
     <!-- Each Gears package has its own version. -->
-    <PackageVersion Include="Gears.Framework" Version="0.3.1" />
-    <PackageVersion Include="Gears.Data.Sqlite" Version="0.2.1" />
-    <PackageVersion Include="Gears.Data.MsSql" Version="0.2.1" />
-    <PackageVersion Include="Gears.Data.PgSql" Version="0.2.1" />
-    <PackageVersion Include="Gears.Data.MySql" Version="0.2.1" />
-    <PackageVersion Include="Gears.Data.MongoDb" Version="0.2.1" />
-    <PackageVersion Include="Gears.Data.LiteDb" Version="0.2.1" />
+    <PackageVersion Include="Gears.Framework" Version="$(GearsFrameworkVersion)" />
+    <PackageVersion Include="Gears.Data.Sqlite" Version="$(GearsFrameworkVersion)" />
+    <PackageVersion Include="Gears.Data.MsSql" Version="$(GearsFrameworkVersion)" />
+    <PackageVersion Include="Gears.Data.PgSql" Version="$(GearsFrameworkVersion)" />
+    <PackageVersion Include="Gears.Data.MySql" Version="$(GearsFrameworkVersion)" />
+    <PackageVersion Include="Gears.Data.MongoDb" Version="$(GearsFrameworkVersion)" />
+    <PackageVersion Include="Gears.Data.LiteDb" Version="$(GearsFrameworkVersion)" />
     <!-- The pipeline engine, and the connectors shipped with Gears. -->
     <PackageVersion Include="Gears.Core" Version="GEARS_DATA_VERSION" />
-    <PackageVersion Include="Gears.Connectors.S3" Version="0.1.1" />
-    <PackageVersion Include="Gears.Connectors.Smb" Version="0.1.1" />
-    <PackageVersion Include="Gears.Connectors.Sftp" Version="0.1.1" />
-    <PackageVersion Include="Gears.Connectors.WebDav" Version="0.1.1" />
-    <PackageVersion Include="Gears.Connectors.OpenSearch" Version="0.1.1" />
-    <PackageVersion Include="Gears.Connectors.Elasticsearch" Version="0.1.1" />
+    <PackageVersion Include="Gears.Connectors.S3" Version="0.1.4" />
+    <PackageVersion Include="Gears.Connectors.Smb" Version="0.1.4" />
+    <PackageVersion Include="Gears.Connectors.Sftp" Version="0.1.4" />
+    <PackageVersion Include="Gears.Connectors.WebDav" Version="0.1.4" />
+    <PackageVersion Include="Gears.Connectors.OpenSearch" Version="0.1.4" />
+    <PackageVersion Include="Gears.Connectors.Elasticsearch" Version="0.1.4" />
     <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
   </ItemGroup>
